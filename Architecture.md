@@ -10,8 +10,8 @@ Depending on the [crawler we choose](Tech-Stack-Research#crawling), a different 
 
 - microservices (but not going wild with it)
 - communication in backend via streams (separate message bus for decoupling)
--abstraction of external APIs within controller via generic classes
-- all persistence in Search Index
+- abstraction of external APIs within controller via generic classes
+- all persistence in search index
 
 `TODO: definition/description of message flow etcpp`
 
