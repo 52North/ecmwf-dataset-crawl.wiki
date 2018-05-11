@@ -1,4 +1,4 @@
-# Approach to Content Extraction + Analysis WIP
+# Approach WIP
 2-step process of finding a dataset:
 
 1. apply multiple scores to pages:
