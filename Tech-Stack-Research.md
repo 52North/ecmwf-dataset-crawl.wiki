@@ -39,6 +39,7 @@ Search could become costly, expected search volume: 20 queries per crawl request
 # Indexing
 - Elasticsearch
 - Solr
+
 Both work well, more knowhow with EL
 
 # Content Analysis
@@ -61,4 +62,5 @@ Both work well, more knowhow with EL
   - "Search Results"
 
 # Deployment
-- all dockerized, orchestration with compose for now
+- all dockerized
+- orchestration with compose for now?
