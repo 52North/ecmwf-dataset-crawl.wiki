@@ -1,4 +1,3 @@
-# Architecture
 Depending on the [crawler we choose](Tech-Stack-Research#crawling), a different architecture will be required.
 
 ## streambased (StormCrawler)
