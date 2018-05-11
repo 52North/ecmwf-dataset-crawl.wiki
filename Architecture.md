@@ -1,5 +1,5 @@
 # Architecture
-Depending on the [crawler we choose](Tech-Stack-Research#Crawling), a different architecture will be required.
+Depending on the [crawler we choose](Tech-Stack-Research#crawling), a different architecture will be required.
 
 ## streambased
 The streambased approach of **Storm-Crawler** allows for a cleaner architecture, which can be highly efficient.
