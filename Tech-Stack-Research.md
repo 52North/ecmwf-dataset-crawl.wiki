@@ -41,7 +41,7 @@ Search could become costly, expected search volume: 20 queries per crawl request
 - Elasticsearch
 - Solr
 
-Both work well with both crawlers, we have more knowhow with EL.
+Both work well with both crawlers, we have more know how with Elastic.
 
 # Content Analysis
 The exact [approach](Content-Analysis) - and thus the tooling - is TBD.
