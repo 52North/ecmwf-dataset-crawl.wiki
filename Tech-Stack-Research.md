@@ -1,8 +1,9 @@
 # Translation APIs
-- [EU eTranslation Service](https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/Integrate+eTranslation+with+your+online+services)
-  - free use for EU institutions only `TODO: exact terms?`
-- [Azure Text Translator](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/translator-text-api/)
+- [Azure Text Translator Free Tier](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/translator-text-api/)
   - free up to 2mio characters, should be more than enough
+- [EU eTranslation Service](https://ec.europa.eu/cefdigital/wiki/display/CEFDIGITAL/Integrate+eTranslation+with+your+online+services)
+  - accessible for EU administrations + CEF members only
+  - mostly trained on EU-internal documents, so best suited for policy documents :(
 - [Yandex.Translate](https://tech.yandex.com/translate/)
   - $15 per 1 mio characters
 - [Google Translation](https://cloud.google.com/translate/)
@@ -15,13 +16,13 @@ Search could become costly, expected search volume: 20 queries per crawl request
 - [Google Custom Search](https://developers.google.com/custom-search/json-api/v1/overview)
   - 100 requests / day free, then $5 / 1000 requests
   - :+1: allows result localization, emphasis
-- [Azure Bing Search](https://azure.microsoft.com/en-us/services/cognitive-services/bing-web-search-api/)
+- [Azure Bing Search S2 Tier](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/search-api/web/)
   - €2.53 / 1000 requests
   - :+1: allows result localization, emphasis
 - [faroo](http://www.faroo.com/hp/api/api.html)
   - free
   - :-1: bad results?
-- [chatnoir](https://chatnoir.eu)
+- [chatnoir](https://www.chatnoir.eu/doc/api/)
   - free? API key on request
   - based on [CommonCrawl](https://commoncrawl.org/) data
 
