@@ -40,19 +40,14 @@ Search could become costly, expected search volume: 20 queries per crawl request
 - Elasticsearch
 - Solr
 
-Both work well, more knowhow with EL
+Both work well with both crawlers, we have more knowhow with EL.
 
 # Content Analysis
-2-step process of finding a dataset:
+The exact [approach](Content-Analysis) - and thus the tooling - is TBD.
 
-1. score pages via method “X” for tags:
-    - Dataset:	“probability of a dataset in this page”
-    - Link:		“probability of a link to a dataset in this page”
-    - Portal:		“probability of a data portal in this page”
-    - …
-2. filter scored pages for keywords
-    - on demand via index, not at crawl time
-        - `REVIEW`: → No specific keywords used at crawl time? → Low latency (streaming) not required?
+- [Apache Tika](http://tika.apache.org/): content identification, extraction tool + SDK
+- [MALLET](http://mallet.cs.umass.edu/): java package for statistical NLP, document classification,clustering, topic modeling, information extraction
+- [Apache openNLP](https://opennlp.apache.org/): NLP toolkit
 
 # UI / Result Presentation
 - Vue.js 2?
