@@ -8,7 +8,7 @@ Here we will collect resources concerning this project.
 - [UI Mockups](UI-Mockups)
 
 ## Outlinks
-- [Project Management via HuBoard](https://huboard.com/noerw/ecmwf-dataset-crawl)
+- [Project Management via HuBoard](https://huboard.com/52North/ecmwf-dataset-crawl)
 - [Hackathon.com project](https://esowc.hackathon.com/#/projects/5aeb134773aab10004038f94)
 
 ## Project Goals
