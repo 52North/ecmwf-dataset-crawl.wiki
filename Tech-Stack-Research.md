@@ -34,7 +34,7 @@ Search could become costly, expected search volume: 20 queries per crawl request
 
 - [Storm Crawler](http://storm-crawler.net/)
   - webcrawling **SDK** based on apache storm
-  - :+1: stream-based, very efficient
+  - :+1: stream-based, very efficient, results available as they come in
   - :-1: not as feature complete, more work required, but probably friendlier
 
 # Indexing
