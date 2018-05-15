@@ -1,5 +1,5 @@
 - microservices (but not going wild with it)
-- communication in backend via streams (separate message bus for decoupling)
+- backend is streambased, operates continuously -> results are available as they come in
 - abstraction of external APIs within controller via generic classes
 - all persistence in search index
 
@@ -17,7 +17,8 @@
     - notification API abstraction
     - result export API abstraction
     - inserts seed-URLs into ES to start crawl
-    - purges status indices to stop crawl
+    - purges status indices to stop crawl once condition X is met
+        - `TODO`
 
 - Elasticsearch: persistence
     - "results" index with fetched & scored URLs
