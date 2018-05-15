@@ -1,24 +1,24 @@
-Depending on the [crawler we choose](Tech-Stack-Research#crawling), a different architecture will be required.
-
-## streambased (StormCrawler)
-- :+1: less coupled components
-- :+1: highly efficient + scalable
-- :+1: results available as they come in
-- :-1: setup of this architecture could be tough
-
-![Diagram Streaming](https://imgur.com/download/riryVWl)
-
 - microservices (but not going wild with it)
 - communication in backend via streams (separate message bus for decoupling)
 - abstraction of external APIs within controller via generic classes
 - all persistence in search index
 
-`TODO: definition/description of message flow etcpp`
+![Diagram Streaming](https://imgur.com/download/riryVWl)
 
-## batchmode (Nutch)
-- :+1: just works
-- :-1: results available after a job comes in -> requires a notification mechanism
+- Crawler + Content Extractor: Apache Storm
+    - gets seed urls by polling ES, starts crawling those
+    - extracts content as part of crawl topology
+    - scores content as part of crawl topology
 
-![Diagram Batch](TODO)
+- Controller: Typescript + Express + Swagger
+    - serves UI, proxies ES
+    - translation API abstraction
+    - search API abstraction
+    - notification API abstraction
+    - result export API abstraction
+    - inserts feeds URLs into ES to start crawl
+    - purges status indices to stop crawl
 
-`TODO: definition/description of message flow etcpp`
+- Elasticsearch: persistence
+    - "results" index with fetched & scored URLs
+    - "status" index for recursive crawl. one per crawl job, so they can be independently stopped
