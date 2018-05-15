@@ -16,7 +16,7 @@
     - search API abstraction
     - notification API abstraction
     - result export API abstraction
-    - inserts feeds URLs into ES to start crawl
+    - inserts seed-URLs into ES to start crawl
     - purges status indices to stop crawl
 
 - Elasticsearch: persistence
