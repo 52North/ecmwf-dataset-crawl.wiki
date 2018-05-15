@@ -6,7 +6,7 @@ Depending on the [crawler we choose](Tech-Stack-Research#crawling), a different 
 - :+1: results available as they come in
 - :-1: setup of this architecture could be tough
 
-![Diagram Streaming](https://trello-attachments.s3.amazonaws.com/5aec31e04a454b5a6db87705/5aec6e134a86bc07102ba1d5/600859b9b22ef1f0229bdcfda1940827/architecture-stormcrawler.png)
+![Diagram Streaming](https://imgur.com/download/riryVWl)
 
 - microservices (but not going wild with it)
 - communication in backend via streams (separate message bus for decoupling)
