@@ -1,18 +1,52 @@
-# Approach WIP
-2-step process of finding a dataset:
+# Approach
 
-1. apply multiple scores to pages:
-    - Dataset:	“probability of a dataset in this page”
-    - Link:		“probability of a link to a dataset in this page”
-    - Portal:		“probability of a data portal in this page”
-    - …
-2. filter scored pages for keywords
-    - on demand via index, not at crawl time
-        - `REVIEW`: → No specific keywords used at crawl time? → Low latency (streaming) not required?
+The goal of this module is twofold:
 
-For now:
-- a keyword / regex based approach will quickly hit its limits, no detailed content extraction possible
-- a statistical natural language processing variant (possibly using ML models) requires time to explore, but will deliver much better results
-    - **if using ML, a model has to be manually trained!**
-        - scoring by comparison of pages with known training data score
-        - extracting tags via language patterns
+1. Page Ranking:       identify pages containing or linking to environmental datasets
+2. Content Extraction: find metadata about the datasets such as contact information
+
+To reach these goals, different approaches differing in complexity come to mind.
+A subset of them can be implemented according to time constraints, and most of them
+could be combined for enhanced results.
+
+## Page Ranking
+
+1. Find metadata in the HTML that identify known and widely used data portals.
+    - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`
+
+2. Find keywords in the Text (or HTML) that suggest presence of a dataset
+    - List of keywords can be translated first & broadened using fuzzy string search
+
+3. Classify Text with one or more tags ("probability of a dataset/link to dataset/data portal in this page”
+    - This involves the application of (deep) machine learning, which is mostly unknown to us.
+    - Just today a deep learning approach has been published ([[1]][fastai-classification], [[2]][fastai-code]) which could make this task practical (high accuracy with a small training dataset)
+        - As this approach uses transfer learning, only a small dataset (100 - 500 documents) has to be manually classified for training!
+        - This requires a model for each language, for now only feasible for english text.
+
+4. Extract Keywords from text (not necessarily *in* the text), using NLP approaches such as [Latent Dirichlet allocation][LDA]
+    - Compare the extracted list of keywords just like approach 2. for classification
+    - The NLP domain is equally unknown to us, here be dragons.
+    
+With these methods multiple scores can be calculated for each website. These can be used for sorting and filtering during result exploration.
+Which of these methods is feasible for this project is TBD (see also this [flowchart on NLP feasibility][NLP-feasibility]).
+
+[fastai-classification]: lnlp.fast.ai/classification/2018/05/15/introducting-ulmfit.htmllnlp.fast.ai/classification/2018/05/15/introducting-ulmfit.htmt.ai/classification/2018/05/15/introducting-ulmfit.html
+[fastai-code]: https://github.com/fastai/fastai
+[LDA]: https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation
+[NLP-feasibility]: https://www.searchtechnologies.com/nlp-project-feasibility-flowchart
+
+## Content Extraction
+"Extractability" of metadata depends on the way it is encoded in an HTML document:
+
+1. encoded with semantic structure such as [Microdata][microdata] or `<meta>` tags
+    - rather well extractable, as structure is known. tooling is available as well ([[1]][microdata-parser], XPath)
+2. as plain text (likely the common case, eg. even in CKAN)
+    - keyword/regex based extraction. content will be free form text, possibly containing irrelevant sections
+
+A keyword / regex based approach will quickly hit its limits, as no detailed content extraction possible, and it is highly language dependant.
+Alternatively, content extraction using a machine learning approach such as [Conditional Random Fields][CRF] could be explored, though the usual
+caveat of "here be dragons" applies.
+
+[microdata]: https://en.wikipedia.org/wiki/Microdata_(HTML)
+[microdata-parser]: https://github.com/ShopStyle/storm-crawler-extensions/tree/master/microdata-parser
+[CRF]: https://open.blogs.nytimes.com/2015/04/09/extracting-structured-data-from-recipes-using-conditional-random-fields/
