@@ -1,17 +1,17 @@
-# Approach
-
 The goal of this module is twofold:
 
 1. Page Ranking:       identify pages containing or linking to environmental datasets
 2. Content Extraction: find metadata about the datasets such as contact information
 
-To reach these goals, different approaches differing in complexity come to mind.
+To reach these goals, different approaches with differing complexity come to mind.
 A subset of them can be implemented according to time constraints, and most of them
 could be combined for enhanced results.
+As our experience in this whole field is rather low, we would first evaluate these approaches
+further before deciding on the solution.
 
 ## Page Ranking
 
-1. Find metadata in the HTML that identify known and widely used data portals.
+1. Find metadata in the HTML that identifies known and widely used data sources.
     - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`
 
 2. Find keywords in the Text (or HTML) that suggest presence of a dataset
@@ -19,7 +19,7 @@ could be combined for enhanced results.
 
 3. Classify Text with one or more tags ("probability of a dataset/link to dataset/data portal in this page”
     - This involves the application of (deep) machine learning, which is mostly unknown to us.
-    - Just today a deep learning approach has been published ([[1]][fastai-classification], [[2]][fastai-code]) which could make this task practical (high accuracy with a small training dataset)
+    - Just today a deep learning approach has been published ([1][fastai-classification], [2][fastai-code]) which could make this task practical (high accuracy with a small training dataset)
         - As this approach uses transfer learning, only a small dataset (100 - 500 documents) has to be manually classified for training!
         - This requires a model for each language, for now only feasible for english text.
 
@@ -39,7 +39,7 @@ Which of these methods is feasible for this project is TBD (see also this [flowc
 "Extractability" of metadata depends on the way it is encoded in an HTML document:
 
 1. encoded with semantic structure such as [Microdata][microdata] or `<meta>` tags
-    - rather well extractable, as structure is known. tooling is available as well ([[1]][microdata-parser], XPath)
+    - rather well extractable, as structure is known. tooling is available as well ([1][microdata-parser], XPath)
 2. as plain text (likely the common case, eg. even in CKAN)
     - keyword/regex based extraction. content will be free form text, possibly containing irrelevant sections
 
