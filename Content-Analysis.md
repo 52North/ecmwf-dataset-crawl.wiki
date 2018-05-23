@@ -21,14 +21,14 @@ further before deciding on the solution.
 3. Topic Modeling of a known corpus using NLP approaches such as [Latent Dirichlet allocation][LDA]
     - Compare the extracted list of topics/keywords just like approach 2. for classification
     - Topic Model generated on a training corpus of known dataset-containing pages using [LDA][LDA].
-    - Requires one Model for each Language
+        - Requires one Model for each Language
     - The NLP domain is unknown to us, here be dragons.
 
 4. Classify Text with one or more tags ("probability of a dataset/link to dataset/data portal in this page”)
-    - This involves the application of (deep) machine learning, which is mostly unknown to us.
     - Just today a deep learning approach has been published ([1][fastai-classification], [2][fastai-code]) which could make this task practical (high accuracy with a small training dataset)
         - As this approach uses transfer learning, only a small dataset (100 - 500 documents) has to be manually classified for training!
         - This requires a model for each language, for now only feasible for english text.
+    - This involves the application of (deep) machine learning, which is mostly unknown to us.
     
 With these methods multiple scores can be calculated for each website. These can be used for sorting and filtering during result exploration.
 Which of these methods is feasible for this project is TBD (see also this [flowchart on NLP feasibility][NLP-feasibility]).
