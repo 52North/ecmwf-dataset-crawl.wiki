@@ -9,23 +9,26 @@ could be combined for enhanced results.
 As our experience in this whole field is rather low, we would first evaluate these approaches
 further before deciding on the solution.
 
-## Approaches for Page Ranking
+## Approaches for Page Ranking (sorted by complexity)
 
 1. Find metadata in the HTML that identifies known and widely used data sources.
-    - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`
+    - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`, `TODO: more sources!`
 
-2. Find keywords in the Text (or HTML) that suggest presence of a dataset
-    - List of keywords can be translated first & broadened using fuzzy string search
+2. Simple keyword search in the Text (or HTML) that suggest presence of a dataset
+    - RegEx search of manually curated list of (translated) keywords
+    - fuzzy string search (broader matches for keywords)
 
-3. Classify Text with one or more tags ("probability of a dataset/link to dataset/data portal in this page”)
+3. Topic Modeling of a known corpus using NLP approaches such as [Latent Dirichlet allocation][LDA]
+    - Compare the extracted list of topics/keywords just like approach 2. for classification
+    - Topic Model generated on a training corpus of known dataset-containing pages using [LDA][LDA].
+    - Requires one Model for each Language
+    - The NLP domain is unknown to us, here be dragons.
+
+4. Classify Text with one or more tags ("probability of a dataset/link to dataset/data portal in this page”)
     - This involves the application of (deep) machine learning, which is mostly unknown to us.
     - Just today a deep learning approach has been published ([1][fastai-classification], [2][fastai-code]) which could make this task practical (high accuracy with a small training dataset)
         - As this approach uses transfer learning, only a small dataset (100 - 500 documents) has to be manually classified for training!
         - This requires a model for each language, for now only feasible for english text.
-
-4. Topic Modeling of text using NLP approaches such as [Latent Dirichlet allocation][LDA]
-    - Compare the extracted list of topics/keywords just like approach 2. for classification
-    - The NLP domain is equally unknown to us, here be dragons.
     
 With these methods multiple scores can be calculated for each website. These can be used for sorting and filtering during result exploration.
 Which of these methods is feasible for this project is TBD (see also this [flowchart on NLP feasibility][NLP-feasibility]).
