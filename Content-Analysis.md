@@ -23,8 +23,8 @@ further before deciding on the solution.
         - As this approach uses transfer learning, only a small dataset (100 - 500 documents) has to be manually classified for training!
         - This requires a model for each language, for now only feasible for english text.
 
-4. Extract Keywords from text (not necessarily *in* the text), using NLP approaches such as [Latent Dirichlet allocation][LDA]
-    - Compare the extracted list of keywords just like approach 2. for classification
+4. Topic Modeling of text using NLP approaches such as [Latent Dirichlet allocation][LDA]
+    - Compare the extracted list of topics/keywords just like approach 2. for classification
     - The NLP domain is equally unknown to us, here be dragons.
     
 With these methods multiple scores can be calculated for each website. These can be used for sorting and filtering during result exploration.
