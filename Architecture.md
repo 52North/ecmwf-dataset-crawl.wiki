@@ -18,8 +18,11 @@
     - result export API abstraction
     - inserts seed-URLs into ES to start crawl
     - purges status indices to stop crawl once condition X is met
-        - `TODO`
 
 - Elasticsearch: persistence
     - "results" index with fetched & scored URLs
     - "status" index for recursive crawl. one per crawl job, so they can be independently stopped
+
+# Message Flow `startCrawl()`
+
+![message flow startCrawl()](https://imgur.com/download/4FLNTE5)
