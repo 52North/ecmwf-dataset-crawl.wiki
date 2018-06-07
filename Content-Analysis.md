@@ -10,6 +10,16 @@ As our experience in this whole field is rather low, we would first evaluate the
 further before deciding on the solution.
 
 ## Approaches for Page Ranking (sorted by complexity)
+We can identify different types of pages of interest provided by different data providers:
+
+- Dedicated Dataportal
+- Agency Homepage with data link (linking to datasets, PDF reports)
+- Agency Homepage with data mention (only contact information provided)
+- Agency Homepage with inline data (html tables, maps, diagrams)
+- Dataset (API, raw data, ...)
+- ...
+
+A page rank should consider these different page types, by providing separate scores for each type as well as a weighted total score.
 
 1. Find metadata in the HTML that identifies known and widely used data sources.
     - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`, `TODO: more sources!`
