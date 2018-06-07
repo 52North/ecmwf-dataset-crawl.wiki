@@ -25,4 +25,10 @@
 
 # Message Flow `startCrawl()`
 
-![message flow startCrawl()](https://imgur.com/download/4FLNTE5)
+![message flow startCrawl()](https://imgur.com/download/cPDRbWG)
+
+# Message Flow `getResults()`
+`TODO`
+
+# Message Flow `getCrawls()`
+`TODO`
