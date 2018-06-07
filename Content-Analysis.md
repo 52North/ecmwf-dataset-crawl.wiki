@@ -14,6 +14,7 @@ further before deciding on the solution.
 1. Find metadata in the HTML that identifies known and widely used data sources.
     - eg. CKAN: `<meta name="generator" content="ckan 2.0.1" />`, `TODO: more sources!`
     - identify dataset urls (WFS getCapabilities, geojson, ...)
+    - detect pdf reports, html data tables?
 
 2. Simple keyword search in the Text (or HTML) that suggest presence of a dataset
     - RegEx search of manually curated list of (translated) keywords
