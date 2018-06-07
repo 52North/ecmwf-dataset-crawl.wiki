@@ -3,7 +3,7 @@
 - abstraction of external APIs within controller via generic classes
 - all persistence in search index
 
-![Diagram Streaming](https://imgur.com/download/riryVWl)
+![Diagram Streaming](https://imgur.com/download/oaHkz0u)
 
 - Crawler + Content Extractor: Apache Storm
     - gets seed urls by polling ES, starts crawling those
