@@ -72,3 +72,36 @@ The list of metadata fields to be extracted includes (@Ruth, please review/exten
 - License
 - Timestamp (or Realtime / Historic flag)
 - Spatial Extent
+
+
+# Implementation Proposal
+We propose a implementation without NLP techniques, leveraging simpler methods such as XML parsing and fuzzy string matching based on predefined queries.
+On a high level, page content will be classified into several topics, and scored accordingly. Relevant content is extracted during topic classification, and stored as metadata.
+
+Page Ranking and Content Extraction is implemented via custom StormCrawler [`ParseFilters`](https://github.com/DigitalPebble/storm-crawler/wiki/ParseFilters), which can extract information from page content and store it in a [`Metadata`](https://github.com/DigitalPebble/storm-crawler/wiki/MetadataTransfer) dictionary.
+The next step of the pipeline is a custom bolt that evaluates the extracted metadata and scores the page.
+
+Both goals (Page Ranking + Content Extraction) can be achieved using the same filters:
+- A XPath filter, extracting content or metadata of known structure (meta tags, anchor refs, embedded data, ..)
+- A fuzzy string matcher using Lucene, searching the visible text for a list of keywords. Whether the Lucene query score can be used as result score directly is TBD.
+- ([Microdata filter](https://github.com/ShopStyle/storm-crawler-extensions/tree/master/microdata-parser))
+
+Whether Selenium can be used for enhanced page crawling (with interpreted JavaScript) is unclear, as StormCrawler can use one protocol for all fetchs only, and Selenium seems to be very slow.
+
+## Page Ranking
+There are various topics, consisting of filter definitions, which when applied to a page will result in a score each.
+There are topics for various **types of pages** of interest, as well as for general **data properties**.
+
+Most topic queries should be translated into various languages to apply to international pages.
+This can be done once and then persisted. Language detection of the page text can be omitted, as queries in foreign languages should yield no matches, and thus not distort the result.
+
+topic name | filter types | content extraction | translation required
+----|----|:----:|:----:
+`data.portal` | xpath, keywords | ? | n
+`data.link` | xpath | y | n
+`data.inline` | xpath, keywords | ? | y
+`data.realtime` | keywords | n | y
+`data.historic` | keywords | ? | y
+`data.license` | xpath, keywords | y | y
+`contact` | xpath, keywords | y | y
+...
