@@ -4,7 +4,7 @@ It was trained with [SciKit-Learn][sklearn] (python) and integrated into the cra
 [sklearn]: http://scikit-learn.org/stable/
 
 ### goals
-- detect whether a web page is related to "datasets" (links to, contains, API for datasets) based on it's (textual) content
+- detect whether a web page is related to "datasets" (links to, contains, API for datasets) based on its textual content
 
 - higher focus on a low false positive rate than on a low false negative rate:
     - We primarily want to filter unrelated content, not find all possible sites containing datasets (This better complements the used [hybrid content analysis approach][contentanalysis]).
@@ -42,7 +42,8 @@ For the classifier the next steps were:
 
 - filter top N (5-50) most important words across all documents (chi squared)
 
-- train classifier to determine which words are most significantly separating documents of both classes (linear SVC)
+- train classifier to determine which words are most significantly separating documents of both classes
+    - a LinearSVC classifier was used, as it did yield the best accuracy (by a small margin) during [evaluation of various classifiers](https://github.com/52North/ecmwf-dataset-crawl/blob/crawler-test-manual/topicmodeler/2classifier_eval.py)
 
 Hyper parameters (such as length number of selected features) were selected using a random search with 20 iterations.
 The training script used can be found on the `crawler-test-manual` branch:
@@ -56,7 +57,7 @@ While the classifier has quite high accuracy when validating with a split test s
 when applied to real world examples, the results are lacking (roughly 70% accuracy in my tests).
 This is due to the fact, that the training and test data originates from the same crawls and is thus not really uncorrelated.
 
-In general the taken approach has the following issues:
+Each step can be considered a prototype with headroom for improvement, but in general the taken approach has the following high level issues:
 
 1. document language detection is not very accurate. -> blurs the language model by including foreign vocabulary from falsely detected languages. (minor impact)
 
@@ -75,3 +76,14 @@ In general the taken approach has the following issues:
     - partly mitigated via better training data. use better feature-selection algorithm, requires more ML-knowhow
 
 6. classification based on occurrence of single words, not combinations of words (N-grams)
+
+
+For our hybrid content analyses use case, improving two metrics of the classifier would be most useful:
+
+1. reduce mis-classifications (avoid e.g. arxiv.org papers labeled as "data").
+2. improve accuracy on roughly relevant results (avoid labeling the landing page of usgs.gov as "data").
+
+The focus should probably be on the first issue for now.
+To fix the first issue, we should fix point 4.
+To fix the second issue, we should increase accuracy in the labels (fix point 2), and draw a finer distinction between the classes by introducing more edge-case trainingdata (fix point 3).
+Points 1, 5 & 6 would improve general performance, but are not as critical.
