@@ -12,17 +12,17 @@ It was trained with [SciKit-Learn][sklearn] (python) and integrated into the cra
 [contentanalysis]: https://github.com/52North/ecmwf-dataset-crawl/wiki/Content-Analysis
 
 ### training data
-Training data (27000 labeled web pages) was collected manually by crawling ~2200 labeled websites.
-The 27k URLs (17k labeled "data", 10k labeled "unrelated") were crawled using 
+Training data (~44000 labeled web pages) was collected manually by crawling ~2200 labeled websites.
+The 27k URLs (27k labeled "data", 17k labeled "unrelated") were crawled using 
 the crawler component with customized settings:
 
 - labeled as "data": 1570 seed URLs from [ruth's table of data sources](https://github.com/52North/ecmwf-dataset-crawl/issues/20), from http://dataportals.org, from other sources (such as http://aqicn.org/links/).
     
-    each URL crawled with a depth of 1 outlink and limited to the same host
+    - each URL crawled with a depth of 1 outlink and limited to the same host
 
 - labeled as "unrelated": 600 URLs from google searches of the "unrelated" test case (https://github.com/52North/ecmwf-dataset-crawl/blob/develop/controller/src/integration_tests/testcases.ts#L44-L63) + Alexa Top 500 pages.
 
-    unlimited crawling, stopped after 10k results.
+    - unlimited crawling, stopped after 17k results.
 
 Automatic language detection was run on all results, and only English pages were kept for training.
 Originally I had more fine grained classes ("realtime", "historic", "dataportal", "agency" instead of just "data"), but the training data was not distinct enough to separate these labels.
