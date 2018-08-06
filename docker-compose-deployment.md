@@ -5,7 +5,7 @@ System requirements:
 - 6GB RAM (2 gigs for elasticsearch, 2 for the crawler, 1 for the rest. the first two would happily eat more, though configuration may be required)
 
 We successfully deployed the application on a Debian 9 VM with 20GB of RAM running with `docker 18.06-ce` and `docker-compose 1.19.0`.
-Technically a distributed deployment with elasticsearch or the crawler could be realised, but we didn't try that.
+Technically a distributed deployment (with elasticsearch or the crawler on another host could be realized), but we didn't try that.
 
 ## Example Setup
 ```sh
