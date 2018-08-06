@@ -2,6 +2,7 @@ Welcome to the ecmwf-dataset-crawl wiki!
 
 Here we will collect resources concerning this project.
 
+- [docker-compose Setup](docker-compose-deployment)
 - [Tech Stack Considerations](Tech-Stack-Research)
 - [Content Analysis Considerations](Content-Analysis)
     - [ML document classifier documentation & issues](Webpage-Classifier)
