@@ -26,7 +26,11 @@ Kibana does not start correctly for the first time with the required elasticsear
 ## Pitfalls
 - After making changes to `.env`, always restart the setup with `--force-recreate`
 - Don't run docker-compose with `--abort-on-container-exit`: The frontend container will exit immediately, shutting the whole setup down
-- When pulling a new version from the repo with changes to the frontend, remove the existing `frontend` image and container first (there's some strange caching going on).
+- When pulling a new version from the repo with changes to the frontend, remove the existing `frontend` volume first (otherwise the previous build will continue to be used):
+    ```sh
+    docker rm ecmwf-dataset-crawl_frontend_1 ecmwf-dataset-crawl_proxy_1
+    docker volume rm ecmwf-dataset-crawl_frontend
+    ```
 - When deploying the setup behind another reverse proxy
   - configure `WEB_DOMAIN` to be the internal hostname with which the reverse proxy refers the service
   - If you don't specify a port, `2015` will be selected
